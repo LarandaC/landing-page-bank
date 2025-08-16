@@ -1,0 +1,22 @@
+import { useEffect } from "react";
+import { Footer } from "../elements/Footer";
+import { NavBar } from "../elements/NavBar";
+
+interface LayoutProps {
+  title: string;
+  children: React.ReactNode;
+}
+
+export const Layout = ({ title, children }: LayoutProps) => {
+  useEffect(() => {
+    document.title = title;
+  }, [title]);
+
+  return (
+    <>
+      <NavBar />
+      <main className="flex flex-col overflow-hidden">{children}</main>
+      <Footer />
+    </>
+  );
+};
